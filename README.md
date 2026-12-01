@@ -13,17 +13,11 @@ The library prevents common streaming failure modes: gradual virtual commit grow
 ## Contents
 
   
-
 | Layer | Components | Purpose |
-
 | --- | --- | --- |
-
-| GPU memory | `SlabPool`, alias planner, descriptor ring, `GpuMemoryController` | Pack placed resources and maintain a safe localmemory working set. |
-
+| GPU memory | `SlabPool`, alias planner, descriptor ring, `GpuMemoryController` | Pack placed resources and maintain a safe local memory working set. |
 | Host memory | fixed slabs, `LinearArena`, `ObjectPool`, compression, dedup, upload ring | Reduce fragmentation, duplicate data, virtual commit, and staging churn. |
-
 | Streaming | `StreamingController`, priority queue, prefetching, LOD/audio accounting | Prioritize useful content and reduce low-value work under pressure. |
-
 | OS/runtime | `FenceScheduler`, page hints, Windows bridges, `MemoryTelemetry` | Keep frames in flight and expose the effect of each policy. |
 
   
